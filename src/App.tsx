@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppShell } from './components/layout/AppShell';
+import { AppStateProvider } from './context/AppStateContext';
 import { ForgotPasswordPage } from './pages/auth/ForgotPasswordPage';
 import { LoginPage } from './pages/auth/LoginPage';
 import { SignUpPage } from './pages/auth/SignUpPage';
@@ -16,23 +17,25 @@ import { InfluencerWorkspacePage } from './pages/workspaces/InfluencerWorkspaceP
  */
 export function AppRoutes() {
   return (
-    <Routes>
-      {/* Auth Pages (Full-screen dark layout) */}
-      <Route path="/login" element={<LoginPage />} />
-      <Route path="/signup" element={<SignUpPage />} />
-      <Route path="/forgot-password" element={<ForgotPasswordPage />} />
+    <AppStateProvider>
+      <Routes>
+        {/* Auth Pages (Full-screen dark layout) */}
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/signup" element={<SignUpPage />} />
+        <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
-      {/* Main App Shell */}
-      <Route element={<AppShell />}>
-        <Route path="/" element={<HomePage />} />
-        <Route path="/profile" element={<ProfilePage />} />
-        <Route path="/brand" element={<BrandWorkspacePage />} />
-        <Route path="/influencer" element={<InfluencerWorkspacePage />} />
-        <Route path="/customer" element={<CustomerWorkspacePage />} />
-        <Route path="/admin" element={<AdminWorkspacePage />} />
-        <Route path="*" element={<NotFoundPage />} />
-      </Route>
-    </Routes>
+        {/* Main App Shell */}
+        <Route element={<AppShell />}>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/profile" element={<ProfilePage />} />
+          <Route path="/brand" element={<BrandWorkspacePage />} />
+          <Route path="/influencer" element={<InfluencerWorkspacePage />} />
+          <Route path="/customer" element={<CustomerWorkspacePage />} />
+          <Route path="/admin" element={<AdminWorkspacePage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </AppStateProvider>
   );
 }
 

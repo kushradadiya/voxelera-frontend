@@ -1,3 +1,5 @@
+import { useSearchParams } from 'react-router-dom';
+import { Badge } from '../../components/ui/Badge';
 import { WorkspaceScaffold, type WorkspaceModule } from './WorkspaceScaffold';
 
 const CUSTOMER_MODULES: WorkspaceModule[] = [
@@ -35,12 +37,52 @@ const CUSTOMER_MODULES: WorkspaceModule[] = [
  * Customer / Audience Portal workspace placeholder mapped to SRS Sections 4.7 & 4.8.
  */
 export function CustomerWorkspacePage() {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = searchParams.get('tab') ?? 'all';
+  const activeCategory = searchParams.get('category');
+
+  const tabs = [
+    { id: 'all', label: 'Explore All' },
+    { id: 'live', label: 'Live Events' },
+    { id: 'categories', label: 'Categories' },
+    { id: 'saved', label: 'Wishlist & Saved' },
+  ];
+
   return (
-    <WorkspaceScaffold
-      roleBadge="Audience & Customer Portal"
-      title="Customer Explore & Live Commerce"
-      subtitle="Discover creators, watch live commerce events, join drops, and manage saved items."
-      modules={CUSTOMER_MODULES}
-    />
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
+      {/* Tab Filter Bar */}
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 'var(--space-2)' }}>
+        {tabs.map((tab) => {
+          const isCurrent = activeTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSearchParams(tab.id === 'all' ? {} : { tab: tab.id })}
+              style={{
+                padding: '8px 14px',
+                borderRadius: 'var(--radius-pill)',
+                backgroundColor: isCurrent ? 'var(--color-primary)' : 'var(--bg-surface)',
+                border: `1px solid ${isCurrent ? 'var(--color-primary)' : 'var(--border-card)'}`,
+                color: 'var(--text-primary)',
+                fontSize: 'var(--text-supporting)',
+                fontWeight: 500,
+                cursor: 'pointer',
+              }}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+        {activeCategory && <Badge tone="primary">Category: {activeCategory}</Badge>}
+      </div>
+
+      <WorkspaceScaffold
+        roleBadge="Audience & Customer Portal"
+        title="Customer Explore & Live Commerce"
+        subtitle="Discover creators, watch live commerce events, join drops, and manage saved items."
+        modules={CUSTOMER_MODULES}
+      />
+    </div>
   );
 }

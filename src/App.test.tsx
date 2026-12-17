@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import { AppRoutes } from './App';
@@ -51,5 +51,21 @@ describe('VOXELERA Frontend Foundation', () => {
       expect(screen.getByText(heading)).toBeInTheDocument();
       unmount();
     }
+  });
+
+  it('supports interactive cart and category filtering on Home Screen', () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <AppRoutes />
+      </MemoryRouter>,
+    );
+
+    const addToCartButtons = screen.getAllByRole('button', { name: 'Add to Cart' });
+    fireEvent.click(addToCartButtons[0]);
+    expect(screen.getByText(/Added ".*" to cart/)).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Beauty' }));
+    expect(screen.getByText('Hydra-Barrier Peptide Serum')).toBeInTheDocument();
+    expect(screen.queryByText('Velvet Bomber Jacket')).not.toBeInTheDocument();
   });
 });

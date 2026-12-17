@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Shield, UserCheck } from 'lucide-react';
 import { Badge } from '../components/ui/Badge';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
+import { useAppState } from '../context/AppStateContext';
 import { validatePassword, validatePasswordMatch, validateRequired } from '../utils/validation';
 
 /**
@@ -11,6 +13,15 @@ import { validatePassword, validatePasswordMatch, validateRequired } from '../ut
  * password change (never exposing existing passwords), shopping info, and account preferences.
  */
 export function ProfilePage() {
+  const navigate = useNavigate();
+  const { showToast, wishlistIds } = useAppState();
+  const [isEditing, setIsEditing] = useState(false);
+  const [fullName, setFullName] = useState('Kush Radadiya');
+  const [username, setUsername] = useState('@kushradadiya');
+  const [email, setEmail] = useState('kushradadiya234@gmail.com');
+  const [mobile, setMobile] = useState('');
+  const [location, setLocation] = useState('');
+
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -34,6 +45,13 @@ export function ProfilePage() {
     setCurrentPassword('');
     setNewPassword('');
     setConfirmPassword('');
+    showToast('Password change validated (ready for backend endpoint).', 'success');
+  }
+
+  /** Saves editable profile fields locally and shows confirmation feedback. */
+  function handleSaveProfile() {
+    setIsEditing(false);
+    showToast('Profile details saved.', 'success');
   }
 
   return (
@@ -68,28 +86,63 @@ export function ProfilePage() {
           </div>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-2)' }}>
-              <h1 className="h-page">Kush Radadiya</h1>
+              <h1 className="h-page">{fullName}</h1>
               <Badge tone="success">
                 <UserCheck size={12} /> Verified
               </Badge>
             </div>
             <p className="text-supporting" style={{ margin: '4px 0 0' }}>
-              @kushradadiya · Account Type: Customer &amp; Creator Preview
+              {username} · Account Type: Customer &amp; Creator Preview
             </p>
           </div>
         </div>
-        <Button size="sm">Edit Profile</Button>
+        <Button
+          size="sm"
+          variant={isEditing ? 'secondary' : 'primary'}
+          onClick={() => setIsEditing((prev) => !prev)}
+        >
+          {isEditing ? 'Cancel Edit' : 'Edit Profile'}
+        </Button>
       </Card>
 
       <div className="grid-2">
         {/* Personal Details */}
         <Card style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-4)' }}>
           <h2 className="h-section">Personal Details</h2>
-          <Input label="Full Name" defaultValue="Kush Radadiya" />
-          <Input label="Username" defaultValue="@kushradadiya" />
-          <Input label="Email Address" type="email" defaultValue="kushradadiya234@gmail.com" />
-          <Input label="Mobile Number" type="tel" placeholder="+91 98765 43210" />
-          <Input label="Location" placeholder="City, Country" />
+          <Input
+            label="Full Name"
+            value={fullName}
+            onChange={(e) => setFullName(e.target.value)}
+            disabled={!isEditing}
+          />
+          <Input
+            label="Username"
+            value={username}
+            onChange={(e) => setUsername(e.target.value)}
+            disabled={!isEditing}
+          />
+          <Input
+            label="Email Address"
+            type="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            disabled={!isEditing}
+          />
+          <Input
+            label="Mobile Number"
+            type="tel"
+            placeholder="+91 98765 43210"
+            value={mobile}
+            onChange={(e) => setMobile(e.target.value)}
+            disabled={!isEditing}
+          />
+          <Input
+            label="Location"
+            placeholder="City, Country"
+            value={location}
+            onChange={(e) => setLocation(e.target.value)}
+            disabled={!isEditing}
+          />
         </Card>
 
         {/* Security & Privacy (never display existing passwords) */}
@@ -152,7 +205,8 @@ export function ProfilePage() {
             Shopping Information
           </h2>
           <p className="text-supporting" style={{ margin: 0 }}>
-            My Orders · Wishlist · Saved Addresses · Payment Methods (via approved commerce hand-off)
+            My Orders · Wishlist ({wishlistIds.length} saved) · Saved Addresses · Payment Methods
+            (via approved commerce hand-off)
           </p>
         </Card>
 
@@ -164,8 +218,17 @@ export function ProfilePage() {
             Notification Settings · Language · Privacy Settings · Theme: Premium Violet Commerce
           </p>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 'var(--space-2)' }}>
-            <Button size="sm">Save Changes</Button>
-            <Button variant="secondary" size="sm">
+            <Button size="sm" onClick={handleSaveProfile}>
+              Save Changes
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={() => {
+                showToast('Signed out of preview session.', 'info');
+                navigate('/login');
+              }}
+            >
               Logout
             </Button>
           </div>
