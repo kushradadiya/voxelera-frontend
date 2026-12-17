@@ -43,14 +43,21 @@ All theme tokens live in `src/styles/tokens.css`:
 ## Project Structure
 ```text
 src/
-├── api/           # Configurable API client wrapper & health check
+├── app/           # Application bootstrap (App.tsx, main.tsx, providers/, router/)
+├── assets/        # Static assets imported in code
 ├── components/
-│   ├── layout/    # Responsive AppShell (Sidebar, TopNav, Mobile Bottom Nav)
-│   └── ui/        # Shared Button, Input, Card, Badge, Loading/Error/Empty states
-├── pages/
-│   ├── auth/      # Login, Sign Up, Forgot Password
-│   └── workspaces/# Brand, Influencer, Customer, Super Admin role placeholders
+│   ├── ui/        # Shared Button, Input, Card, Badge primitives
+│   ├── common/    # Shared layout scaffolds (WorkspaceScaffold)
+│   └── feedback/  # LoadingState, ErrorState, EmptyState
+├── config/        # Environment configuration (VITE_API_BASE_URL)
+├── constants/     # App route constants
+├── features/      # Feature-based modules (auth, home, profile, brand, influencer, customer, admin)
+├── hooks/         # Reusable custom React hooks (useAppState)
+├── layouts/       # Page layouts (MainLayout, AuthLayout)
+├── services/api/  # Reusable API client wrapper & health check
+├── store/         # Global client state (AppStateContext)
 ├── styles/        # Design tokens (tokens.css) and global styles (global.css)
+├── tests/         # Shared test setup & smoke tests
 ├── types/         # Shared domain & API TypeScript interfaces
 └── utils/         # Form validation helpers
 ```
