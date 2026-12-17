@@ -213,7 +213,29 @@
 
 @media (max-width: 768px) {
   .vx-topbar {
-    padding: 0 var(--space-4);
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .vx-brand {
+    font-size: 1rem;
+  }
+
+  .vx-topbar__actions {
+    gap: 4px;
+  }
+
+  .vx-icon-btn {
+    width: 34px;
+    height: 34px;
+  }
+
+  .vx-avatar-link {
+    padding: 3px;
+  }
+
+  .vx-avatar-link > span:last-child {
+    display: none;
   }
 
   .vx-search {
