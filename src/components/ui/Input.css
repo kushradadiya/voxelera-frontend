@@ -1,0 +1,81 @@
+.vx-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.vx-field__label {
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--text-primary);
+}
+
+.vx-field__control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.vx-field__input {
+  width: 100%;
+  height: 46px;
+  padding: 0 var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-input);
+  color: var(--text-primary);
+  font-size: var(--text-body);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.vx-field__input--with-toggle {
+  padding-right: 44px;
+}
+
+.vx-field__input::placeholder {
+  color: var(--text-secondary);
+}
+
+.vx-field__input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  box-shadow: var(--focus-glow);
+}
+
+.vx-field__input--error {
+  border-color: var(--color-error);
+}
+
+.vx-field__input--success {
+  border-color: var(--color-success);
+}
+
+.vx-field__toggle {
+  position: absolute;
+  right: 10px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+}
+
+.vx-field__toggle:hover {
+  color: var(--text-primary);
+}
+
+.vx-field__error {
+  font-size: var(--text-caption);
+  color: var(--color-error);
+}
+
+.vx-field__hint {
+  font-size: var(--text-caption);
+  color: var(--text-secondary);
+}

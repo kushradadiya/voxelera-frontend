@@ -1,0 +1,72 @@
+/*
+ * VOXELERA — UI/UX Design System Tokens
+ * Theme: Premium Violet Commerce (Modern, Minimal, Premium Dark UI)
+ * Source: VOXELERA UI/UX Design System (Sections 1–14)
+ */
+
+:root {
+  /* Complete 8-Colour Palette */
+  --color-midnight-black: #100d19;
+  --color-deep-purple: #1c1729;
+  --color-electric-violet: #8b5cf6;
+  --color-soft-lavender: #a78bfa;
+  --color-pure-white: #f8fafc;
+  --color-success-green: #22c55e;
+  --color-neutral-grey: #a1a1aa;
+  --color-alert-red: #ef4444;
+
+  /* Semantic Colour Application */
+  --bg-main: var(--color-midnight-black);
+  --bg-surface: var(--color-deep-purple);
+  --bg-surface-elevated: #241e35;
+  --color-primary: var(--color-electric-violet);
+  --color-secondary: var(--color-soft-lavender);
+  --text-primary: var(--color-pure-white);
+  --text-secondary: var(--color-neutral-grey);
+  --color-success: var(--color-success-green);
+  --color-error: var(--color-alert-red);
+
+  /* Borders & Overlays */
+  --border-subtle: rgba(161, 161, 170, 0.22);
+  --border-card: rgba(167, 139, 250, 0.18);
+  --border-card-hover: rgba(139, 92, 246, 0.55);
+  --focus-glow: 0 0 0 3px rgba(139, 92, 246, 0.28);
+  --shadow-card: 0 10px 30px rgba(6, 4, 12, 0.45);
+  --shadow-card-hover: 0 16px 36px rgba(139, 92, 246, 0.14);
+
+  /* Typography System (Inter) */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  --text-main-heading: 2rem;      /* 32px Bold */
+  --text-page-heading: 1.625rem;  /* 26px SemiBold */
+  --text-section-heading: 1.25rem;/* 20px SemiBold */
+  --text-body: 1rem;              /* 16px Regular */
+  --text-button: 0.9375rem;       /* 15px SemiBold */
+  --text-supporting: 0.875rem;    /* 14px Regular */
+  --text-label: 0.875rem;         /* 14px Medium */
+  --text-caption: 0.75rem;        /* 12px Regular */
+
+  /* Spacing System */
+  --space-1: 4px;   /* Tiny spacing */
+  --space-2: 8px;   /* Compact spacing */
+  --space-4: 16px;  /* Standard spacing */
+  --space-6: 24px;  /* Section spacing */
+  --space-8: 32px;  /* Large spacing */
+  --space-12: 48px; /* Page spacing */
+
+  /* Border Radius */
+  --radius-input: 8px;
+  --radius-button: 10px;
+  --radius-card: 12px;
+  --radius-panel: 16px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --transition-fast: 150ms ease;
+  --transition-card: 200ms ease;
+
+  /* Layout Dimensions */
+  --sidebar-width: 248px;
+  --topbar-height: 68px;
+  --bottom-nav-height: 64px;
+}

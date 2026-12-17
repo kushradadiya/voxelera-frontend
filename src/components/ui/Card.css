@@ -1,0 +1,17 @@
+.vx-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  transition:
+    transform var(--transition-card),
+    border-color var(--transition-card),
+    box-shadow var(--transition-card);
+}
+
+.vx-card--interactive:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-card-hover);
+  box-shadow: var(--shadow-card-hover);
+}
